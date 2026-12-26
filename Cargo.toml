@@ -1,0 +1,16 @@
+[package]
+name = "winreinstallkit"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "WinReinstallKit"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+# 不得使用 panic = "abort":gui.rs 的 catch_unwind 依赖 unwind 语义
+# 将后台任务异常转为错误日志;abort 会让异常直接终止进程
+strip = true

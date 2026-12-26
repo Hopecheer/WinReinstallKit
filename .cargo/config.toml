@@ -1,0 +1,5 @@
+# 静态链接 CRT，发布单文件 exe，不依赖 VC++ 运行库等第三方 DLL
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+# Git Bash 的 /usr/bin/link.exe 会抢占 MSVC link.exe，此处显式指定 MSVC 链接器
+linker = "D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\link.exe"
